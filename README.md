@@ -2,9 +2,6 @@
 
 ## Grupo
 
-* Nome: Diego Santos Cardoso
-* RM: 558711
-
 * Nome: Pablo Lopes Doria de Andrade
 * RM: 556834
 
@@ -12,101 +9,332 @@
 * RM: 557047
 
 ---
+🏗️ Justificativa da Arquitetura
 
-## Descrição do Projeto
+O projeto foi desenvolvido em .NET 8 (Web API) com arquitetura em camadas (Domain, Application, Infrastructure, Presentation).
 
-API RESTful desenvolvida em ASP.NET Core com Entity Framework Core e Oracle, contendo 12 entidades relacionadas ao gerenciamento logístico da empresa Mottu. O projeto foi desenvolvido com foco em boas práticas de arquitetura em camadas, uso de DTOs, validação de dados e tratamento de erros.
-
----
-
-## Estrutura do Projeto
-
-```
 Challenge_1/
-├── Application
-│   ├── Interfaces
-│   └── Services
-├── Domain
-│   └── Entities
-├── Infrastructure
-│   └── Data
-├── Presentation
-│   ├── Controllers
-│   └── DTOs
-├── Program.cs
-└── AppDbContext.cs
-```
+│── Application/        → serviços e interfaces
+│── Domain/             → entidades e regras de negócio
+│── Doc/                → samples usados no Swagger (request e response)
+│── Infrastructure/     → contexto do banco de dados (Oracle + EF Core)
+│── Presentation/       → controllers, DTOs, documentação via Swagger
+│── Challenge_1.sln     → Solution
 
----
 
-## Tecnologias Utilizadas
+Além disso, foram implementados:
+✅ Paginação nos endpoints de listagem
+✅ Swagger com exemplos de requests/responses
+✅ DTOs para evitar exposição direta de entidades
+✅ Validações via DataAnnotations
+✅ HATEOAS nos endpoints principais
+✅ Tratamento de erros
 
-* .NET 8
-* ASP.NET Core Web API
-* Entity Framework Core 7
-* Oracle Database (via SQL Developer)
-* Swagger (OpenAPI)
+🛠️ Tecnologias Utilizadas
 
----
+.NET 8 (C#)
 
-## Entidades Implementadas (12)
+Entity Framework Core
 
-* Endereco
-* NotaFiscal
-* StatusMoto
-* StatusOperacao
-* TipoMoto
-* Filial
-* Patio
-* ZonaPatio
-* Moto
-* Motociclista
-* LocalizacaoMoto
-* HistoricoLocalizacao
+Oracle Database
 
-Cada entidade possui:
+Swagger (Swashbuckle)
 
-* Interface com métodos assíncronos
-* Classe de serviço com tratamento de exceções
-* Controller com métodos GET, GET por ID, GET com filtro, POST, PUT, DELETE
+xUnit (para testes)
 
----
+▶️ Como Executar
+1. Pré-requisitos
 
-## Instruções de Execução Local
+Visual Studio 2022 ou VS Code
 
-### Requisitos
+.NET 8 SDK
 
-* .NET 8 SDK
-* Oracle XE ou acesso ao banco via Oracle SQL Developer
+Banco de dados Oracle
 
-### Configurar string de conexão
+2. Clonar o repositório
+git clone https://github.com/seu-repo/Challenge_3_Dot_net.git
 
-No arquivo `appsettings.json`, configure a conexão Oracle:
+3. Configurar conexão
 
-```json
+No arquivo appsettings.json:
+
 "ConnectionStrings": {
-  "OracleConnection": "User Id=USUARIO;Password=SENHA;Data Source=..."
+  "DefaultConnection": "User Id=RMXXXXX;Password=XXXXX;Data Source=oracle.fiap.com.br:1521/ORCL"
 }
-```
 
-### Executar API localmente
-
-```bash
-dotnet restore
-dotnet build
+4. Rodar a aplicação
 dotnet run
-```
 
-Acesse: `https://localhost:5001/swagger`
 
----
+A API estará disponível em:
+👉 https://localhost:7030/swagger
 
-## Link para o GitHub
+📑 Endpoints e Exemplos
+🔹 Moto
 
-https://github.com/Pablo0703/Challenge_advanced_business_development_with_net-/tree/master
+GET /api/ControllerMoto
 
----
+GET /api/ControllerMoto/{id}
 
-## Observação Final
+GET /api/ControllerMoto/porPlaca?placa=ABC1234
 
-O projeto foi desenvolvido e testado localmente com o banco Oracle acessado via SQL Developer. As evidências de execução estão incluídas no PDF final da entrega.
+POST /api/ControllerMoto
+
+Request (POST)
+
+{
+  "idTipo": 2,
+  "idStatus": 1,
+  "placa": "ABC1234",
+  "modelo": "Honda CG 160",
+  "anoFabricacao": 2021,
+  "anoModelo": 2022,
+  "chassi": "9C2KC1670LR012345",
+  "cilindrada": 160,
+  "cor": "Preta",
+  "dataAquisicao": "2023-01-10T00:00:00",
+  "valorAquisicao": 12500.00,
+  "idNotaFiscal": null
+}
+
+🔹 Pátio
+
+GET /api/ControllerPatio
+
+GET /api/ControllerPatio/{id}
+
+GET /api/ControllerPatio/porNome?nome=Pátio
+
+POST /api/ControllerPatio
+
+Request (POST)
+
+{
+  "idFilial": 1,
+  "nome": "Pátio Central SP",
+  "areaM2": 500,
+  "capacidade": 50,
+  "ativo": "S"
+}
+
+🔹 Zona de Pátio
+
+GET /api/ControllerZonaPatio
+
+GET /api/ControllerZonaPatio/{id}
+
+GET /api/ControllerZonaPatio/porNome?nomeZona=Zona A
+
+POST /api/ControllerZonaPatio
+
+Request (POST)
+
+{
+  "idPatio": 1,
+  "nomeZona": "Zona A",
+  "tipoZona": "ESTACIONAMENTO",
+  "capacidade": 20
+}
+
+🔹 Endereço
+
+GET /api/ControllerEndereco
+
+GET /api/ControllerEndereco/{id}
+
+GET /api/ControllerEndereco/porCidade?cidade=São Paulo
+
+POST /api/ControllerEndereco
+
+Request (POST)
+
+{
+  "logradouro": "Av. Paulista",
+  "numero": "1000",
+  "complemento": "Conjunto 101",
+  "bairro": "Bela Vista",
+  "cep": "01310000",
+  "cidade": "São Paulo",
+  "estado": "SP",
+  "pais": "Brasil"
+}
+
+🔹 Filial
+
+GET /api/ControllerFilial
+
+GET /api/ControllerFilial/{id}
+
+GET /api/ControllerFilial/porNome?nome=SP
+
+POST /api/ControllerFilial
+
+Request (POST)
+
+{
+  "nome": "Mottu São Paulo",
+  "cnpj": "98765432000199",
+  "telefone": "(11)99999-8888",
+  "email": "sp@mottu.com.br",
+  "ativo": "S",
+  "idEndereco": 1
+}
+
+🔹 Histórico de Localização
+
+GET /api/ControllerHistoricoLocalizacao
+
+GET /api/ControllerHistoricoLocalizacao/{id}
+
+GET /api/ControllerHistoricoLocalizacao/porIdMoto?idMoto=1
+
+POST /api/ControllerHistoricoLocalizacao
+
+Request (POST)
+
+{
+  "idMoto": 1,
+  "idMotociclista": 1,
+  "idZonaPatio": 1,
+  "dataHoraSaida": "2025-05-01T09:00:00",
+  "dataHoraEntrada": "2025-05-02T18:00:00",
+  "kmRodados": 120.5,
+  "idStatusOperacao": 1
+}
+
+🔹 Localização Moto
+
+GET /api/ControllerLocalizacaoMoto
+
+GET /api/ControllerLocalizacaoMoto/{id}
+
+GET /api/ControllerLocalizacaoMoto/porIdMoto?idMoto=1
+
+POST /api/ControllerLocalizacaoMoto
+
+Request (POST)
+
+{
+  "idMoto": 1,
+  "idZona": 1,
+  "dataHoraEntrada": "2025-05-01T08:00:00",
+  "dataHoraSaida": null
+}
+
+🔹 Motociclista
+
+GET /api/ControllerMotociclista
+
+GET /api/ControllerMotociclista/{id}
+
+GET /api/ControllerMotociclista/porNome?nome=João
+
+POST /api/ControllerMotociclista
+
+Request (POST)
+
+{
+  "nome": "João Silva",
+  "cpf": "12345678901",
+  "cnh": "SP12345678",
+  "dataValidadeCnh": "2030-01-01T00:00:00",
+  "telefone": "(11)98765-4321",
+  "email": "joao@email.com",
+  "dataCadastro": "2025-04-25T00:00:00",
+  "ativo": "S",
+  "idEndereco": 1
+}
+
+🔹 Nota Fiscal
+
+GET /api/ControllerNotaFiscal
+
+GET /api/ControllerNotaFiscal/{id}
+
+GET /api/ControllerNotaFiscal/porNumero?numero=12345
+
+POST /api/ControllerNotaFiscal
+
+Request (POST)
+
+{
+  "numero": "12348",
+  "serie": "1",
+  "modelo": "55",
+  "chaveAcesso": "35190304552144000125550010012345678901234570",
+  "dataEmissao": "2023-03-01T00:00:00",
+  "valorTotal": 150000,
+  "fornecedor": "Mottu Motors",
+  "cnpjFornecedor": "12345678000199"
+}
+
+🔹 Status Moto
+
+GET /api/ControllerStatusMoto
+
+GET /api/ControllerStatusMoto/{id}
+
+GET /api/ControllerStatusMoto/porNome?nome=Disponível
+
+POST /api/ControllerStatusMoto
+
+Request (POST)
+
+{
+  "descricao": "Disponível",
+  "disponivel": "S"
+}
+
+🔹 Status Operação
+
+GET /api/ControllerStatusOperacao
+
+GET /api/ControllerStatusOperacao/{id}
+
+GET /api/ControllerStatusOperacao/porDescricao?descricao=Locação
+
+POST /api/ControllerStatusOperacao
+
+Request (POST)
+
+{
+  "descricao": "Locação",
+  "tipoMovimentacao": "SAIDA"
+}
+
+🔹 Tipo Moto
+
+GET /api/TipoMoto
+
+GET /api/TipoMoto/{id}
+
+POST /api/TipoMoto
+
+Request (POST)
+
+{
+  "descricao": "Mottu Sport",
+  "categoria": "Esportiva"
+}
+
+✅ Requisitos Atendidos
+
+ CRUD completo para todas as entidades
+
+ Paginação nas listagens
+
+ Swagger com exemplos de requests/responses
+
+ DTOs
+
+ HATEOAS nos endpoints principais
+
+ Validações e tratamento de erros
+
+ Conexão com Oracle DB
+
+🧪 Testes
+
+Para rodar os testes:
+
+dotnet test
