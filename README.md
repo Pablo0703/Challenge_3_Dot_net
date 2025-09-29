@@ -52,7 +52,7 @@ Visual Studio 2022 ou VS Code
 Banco de dados Oracle
 
 2. Clonar o repositório
-git clone https://github.com/seu-repo/Challenge_3_Dot_net.git
+git clone https://github.com/Pablo0703/Challenge_3_Dot_net.git
 
 3. Configurar conexão
 
