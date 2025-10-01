@@ -97,6 +97,9 @@ Request (POST)
   "idNotaFiscal": null
 }
 
+<img width="1769" height="628" alt="image" src="https://github.com/user-attachments/assets/2b8a342a-c3d4-4abb-ab87-a673710d0f26" />
+
+
 🔹 Pátio
 
 GET /api/ControllerPatio
@@ -117,6 +120,9 @@ Request (POST)
   "ativo": "S"
 }
 
+<img width="1767" height="558" alt="image" src="https://github.com/user-attachments/assets/000bbb01-38e0-403c-8dae-e51477300053" />
+
+
 🔹 Zona de Pátio
 
 GET /api/ControllerZonaPatio
@@ -135,6 +141,9 @@ Request (POST)
   "tipoZona": "ESTACIONAMENTO",
   "capacidade": 20
 }
+
+<img width="1766" height="547" alt="image" src="https://github.com/user-attachments/assets/6307ffa7-fc66-4173-a0a4-0e46521dd494" />
+
 
 🔹 Endereço
 
@@ -158,8 +167,8 @@ Request (POST)
   "estado": "SP",
   "pais": "Brasil"
 }
-<img width="1742" height="1258" alt="image" src="https://github.com/user-attachments/assets/c62680bb-d713-4dd9-a7a9-9db91440a50c" />
 
+<img width="1742" height="1258" alt="image" src="https://github.com/user-attachments/assets/c62680bb-d713-4dd9-a7a9-9db91440a50c" />
 
 
 🔹 Filial
@@ -176,12 +185,15 @@ Request (POST)
 
 {
   "nome": "Mottu São Paulo",
-  "cnpj": "98765432000199",
-  "telefone": "(11)99999-8888",
+  "cnpj": "98765432000777",
+  "telefone": "(11)95439-8488",
   "email": "sp@mottu.com.br",
   "ativo": "S",
   "idEndereco": 1
 }
+
+<img width="1772" height="580" alt="image" src="https://github.com/user-attachments/assets/f43de448-280a-4382-ad83-888d2ae26e1f" />
+
 
 🔹 Histórico de Localização
 
@@ -205,6 +217,9 @@ Request (POST)
   "idStatusOperacao": 1
 }
 
+<img width="1759" height="716" alt="image" src="https://github.com/user-attachments/assets/d102abe5-6b31-4c7b-adef-2502472ddfe6" />
+
+
 🔹 Localização Moto
 
 GET /api/ControllerLocalizacaoMoto
@@ -224,6 +239,9 @@ Request (POST)
   "dataHoraSaida": null
 }
 
+<img width="1779" height="542" alt="image" src="https://github.com/user-attachments/assets/2ea8528e-af45-4067-9f1f-944e566c4831" />
+
+
 🔹 Motociclista
 
 GET /api/ControllerMotociclista
@@ -237,16 +255,19 @@ POST /api/ControllerMotociclista
 Request (POST)
 
 {
-  "nome": "João Silva",
-  "cpf": "12345678901",
-  "cnh": "SP12345678",
+  "nome": "João da Silva",
+  "cpf": "12345678902",
+  "cnh": "SP12345777",
   "dataValidadeCnh": "2030-01-01T00:00:00",
-  "telefone": "(11)98765-4321",
-  "email": "joao@email.com",
+  "telefone": "(11)98765-4333",
+  "email": "joaodasilva@email.com",
   "dataCadastro": "2025-04-25T00:00:00",
   "ativo": "S",
   "idEndereco": 1
 }
+
+<img width="1768" height="605" alt="image" src="https://github.com/user-attachments/assets/a63aa21e-35e1-4288-b395-9792c9990236" />
+
 
 🔹 Nota Fiscal
 
@@ -271,6 +292,9 @@ Request (POST)
   "cnpjFornecedor": "12345678000199"
 }
 
+<img width="1774" height="619" alt="image" src="https://github.com/user-attachments/assets/8d5f015f-a64f-461a-9223-91ef60b23d4d" />
+
+
 🔹 Status Moto
 
 GET /api/ControllerStatusMoto
@@ -284,9 +308,13 @@ POST /api/ControllerStatusMoto
 Request (POST)
 
 {
+  "id": 9,
   "descricao": "Disponível",
   "disponivel": "S"
 }
+
+<img width="1772" height="465" alt="image" src="https://github.com/user-attachments/assets/d81c3225-2992-49fb-8508-7a6b0751a197" />
+
 
 🔹 Status Operação
 
@@ -316,9 +344,12 @@ POST /api/TipoMoto
 Request (POST)
 
 {
-  "descricao": "Mottu Sport",
-  "categoria": "Esportiva"
+  "descricao": "Mottu Super Sport",
+  "categoria": "Super Esportiva"
 }
+
+<img width="1776" height="506" alt="image" src="https://github.com/user-attachments/assets/5a5aea58-eb2f-43c0-b66d-7697f45bee2d" />
+
 
 ✅ Requisitos Atendidos
 
