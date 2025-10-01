@@ -158,6 +158,9 @@ Request (POST)
   "estado": "SP",
   "pais": "Brasil"
 }
+<img width="1742" height="1258" alt="image" src="https://github.com/user-attachments/assets/c62680bb-d713-4dd9-a7a9-9db91440a50c" />
+
+
 
 🔹 Filial
 
